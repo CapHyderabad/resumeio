@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run automated test suite
+        run: pytest -q
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Test clean wheel installation and CLI invocation
+        run: |
+          python -m venv /tmp/clean-resumeio-venv
+          /tmp/clean-resumeio-venv/bin/pip install dist/*.whl
+          /tmp/clean-resumeio-venv/bin/resumeio --help
+          /tmp/clean-resumeio-venv/bin/python -m resumeio --version
+          RESUMEIO_WORKSPACE=/tmp/clean-resumeio-ws /tmp/clean-resumeio-venv/bin/resumeio init-workspace
+          RESUMEIO_WORKSPACE=/tmp/clean-resumeio-ws /tmp/clean-resumeio-venv/bin/resumeio status

@@ -1,0 +1,160 @@
+{
+  "$defs": {
+    "CompanyAssumption": {
+      "additionalProperties": false,
+      "description": "Explicitly tagged unverified assumption (never awarded verified fit points).",
+      "properties": {
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "statement"
+      ],
+      "title": "CompanyAssumption",
+      "type": "object"
+    },
+    "CompanyFact": {
+      "additionalProperties": false,
+      "description": "Source-grounded verified company research claim.",
+      "properties": {
+        "category": {
+          "enum": [
+            "product_or_service",
+            "target_users",
+            "business_model",
+            "industry",
+            "role_expectations",
+            "team_context",
+            "engagement_context"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "minLength": 1,
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "excerpt": {
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "statement",
+        "source_url",
+        "retrieved_at",
+        "excerpt"
+      ],
+      "title": "CompanyFact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured company research separating verified facts from assumptions and unknowns.",
+  "properties": {
+    "company_name": {
+      "minLength": 1,
+      "title": "Company Name",
+      "type": "string"
+    },
+    "website": {
+      "default": "",
+      "title": "Website",
+      "type": "string"
+    },
+    "industry": {
+      "default": "",
+      "title": "Industry",
+      "type": "string"
+    },
+    "products_and_services": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Products And Services",
+      "type": "array"
+    },
+    "target_users": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Target Users",
+      "type": "array"
+    },
+    "business_model": {
+      "default": "",
+      "title": "Business Model",
+      "type": "string"
+    },
+    "team_context_notes": {
+      "default": "",
+      "title": "Team Context Notes",
+      "type": "string"
+    },
+    "role_expectations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Role Expectations",
+      "type": "array"
+    },
+    "verified_facts": {
+      "items": {
+        "$ref": "#/$defs/CompanyFact"
+      },
+      "title": "Verified Facts",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "$ref": "#/$defs/CompanyAssumption"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "unknowns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "researched_at": {
+      "format": "date-time",
+      "title": "Researched At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_name"
+  ],
+  "title": "CompanyResearchDossier",
+  "type": "object"
+}

@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "AnswerStructure": {
+      "additionalProperties": false,
+      "description": "STAR/CAR answer scaffold populated strictly from verified facts.",
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "grounding_record_id": {
+          "title": "Grounding Record Id",
+          "type": "string"
+        },
+        "situation_or_context": {
+          "title": "Situation Or Context",
+          "type": "string"
+        },
+        "action_taken": {
+          "title": "Action Taken",
+          "type": "string"
+        },
+        "verified_outcome": {
+          "title": "Verified Outcome",
+          "type": "string"
+        },
+        "user_reflection_prompt": {
+          "title": "User Reflection Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "grounding_record_id",
+        "situation_or_context",
+        "action_taken",
+        "verified_outcome",
+        "user_reflection_prompt"
+      ],
+      "title": "AnswerStructure",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Complete interview preparation kit for a single opportunity.",
+  "properties": {
+    "slug": {
+      "title": "Slug",
+      "type": "string"
+    },
+    "company": {
+      "title": "Company",
+      "type": "string"
+    },
+    "role_title": {
+      "title": "Role Title",
+      "type": "string"
+    },
+    "likely_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Likely Questions",
+      "type": "array"
+    },
+    "technical_and_practical_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Technical And Practical Questions",
+      "type": "array"
+    },
+    "experience_based_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Experience Based Questions",
+      "type": "array"
+    },
+    "suggested_answer_structures": {
+      "items": {
+        "$ref": "#/$defs/AnswerStructure"
+      },
+      "title": "Suggested Answer Structures",
+      "type": "array"
+    },
+    "portfolio_discussion_prompts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Portfolio Discussion Prompts",
+      "type": "array"
+    },
+    "skill_gaps_to_prepare": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Skill Gaps To Prepare",
+      "type": "array"
+    },
+    "questions_for_employer": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Questions For Employer",
+      "type": "array"
+    }
+  },
+  "required": [
+    "slug",
+    "company",
+    "role_title"
+  ],
+  "title": "InterviewPrepPackage",
+  "type": "object"
+}

@@ -1,0 +1,147 @@
+:root {
+  --accent-color: #102A43;
+  --paper-bg: #FFFFFF;
+  --ink: #171B22;
+  --ink-soft: #333C4A;
+  --muted: #616B7A;
+  --rule: #DCE1E8;
+  --font-heading: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 9pt;
+  line-height: 1.46;
+}
+
+@media screen {
+  html {
+    background: #E3E7EE;
+    padding: 20px 0;
+  }
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 17mm;
+    box-shadow: 0 10px 28px rgba(16, 42, 67, 0.12);
+  }
+}
+
+.accent-bar {
+  height: 3px;
+  width: 28mm;
+  background-color: var(--accent-color);
+  margin-bottom: 3.5mm;
+}
+
+.resume-header {
+  padding-bottom: 3.5mm;
+  border-bottom: 1px solid var(--rule);
+}
+
+.candidate-name {
+  font-family: var(--font-heading);
+  font-size: 22pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent-color);
+}
+
+.candidate-headline {
+  margin-top: 1mm;
+  font-size: 10pt;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.contact-line {
+  margin-top: 2mm;
+  font-size: 8.2pt;
+  color: var(--muted);
+}
+
+.resume-section {
+  margin-top: 4.8mm;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 2.2mm;
+  padding-left: 2.5mm;
+  border-left: 2.5px solid var(--accent-color);
+  break-after: avoid;
+}
+
+.summary-text, .entry-summary {
+  color: var(--ink-soft);
+}
+
+.entry {
+  margin-bottom: 3.2mm;
+  break-inside: avoid;
+}
+
+.entry.compact {
+  margin-bottom: 1.8mm;
+}
+
+.entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8mm;
+}
+
+.entry-title {
+  display: inline;
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.entry-org {
+  font-size: 9pt;
+  color: var(--ink-soft);
+  margin-left: 1.5mm;
+}
+
+.entry-org::before {
+  content: "// ";
+  color: var(--accent-color);
+}
+
+.entry-meta {
+  font-size: 8.2pt;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.entry-bullets {
+  margin-top: 1.2mm;
+  padding-left: 4.5mm;
+}
+
+.entry-bullets li {
+  margin-bottom: 0.9mm;
+  color: var(--ink-soft);
+}
+
+.skills-flow {
+  color: var(--ink-soft);
+  line-height: 1.55;
+}

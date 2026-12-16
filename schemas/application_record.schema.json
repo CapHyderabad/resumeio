@@ -1,0 +1,349 @@
+{
+  "$defs": {
+    "ApplicationAuditEvent": {
+      "additionalProperties": false,
+      "description": "Immutable audit trail entry for application status and decisions.",
+      "properties": {
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "summary"
+      ],
+      "title": "ApplicationAuditEvent",
+      "type": "object"
+    },
+    "ConditionQuestion": {
+      "additionalProperties": false,
+      "description": "Single identified condition inside the consolidated Opportunity Conditions to Review.",
+      "properties": {
+        "condition_key": {
+          "minLength": 1,
+          "title": "Condition Key",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "employment_arrangement",
+            "location_and_work_mode",
+            "working_conditions",
+            "compensation_and_terms"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "condition_label": {
+          "minLength": 1,
+          "title": "Condition Label",
+          "type": "string"
+        },
+        "status": {
+          "default": "missing",
+          "enum": [
+            "missing",
+            "ambiguous",
+            "potentially_restrictive",
+            "explicitly_stated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "jd_state": {
+          "minLength": 1,
+          "title": "Jd State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "condition_key",
+        "category",
+        "condition_label",
+        "jd_state"
+      ],
+      "title": "ConditionQuestion",
+      "type": "object"
+    },
+    "ConsolidatedConditionReview": {
+      "additionalProperties": false,
+      "description": "Single consolidated review presenting all conditions together with one overall question.",
+      "properties": {
+        "title": {
+          "default": "Opportunity Conditions to Review",
+          "title": "Title",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/ConditionQuestion"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "question": {
+          "default": "Considering these conditions and the information currently available, are you still interested in pursuing this opportunity?",
+          "title": "Question",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        }
+      },
+      "title": "ConsolidatedConditionReview",
+      "type": "object"
+    },
+    "InterviewStageRecord": {
+      "additionalProperties": false,
+      "description": "Single interview stage logged against an application.",
+      "properties": {
+        "stage_name": {
+          "minLength": 1,
+          "title": "Stage Name",
+          "type": "string"
+        },
+        "scheduled_date": {
+          "default": "",
+          "title": "Scheduled Date",
+          "type": "string"
+        },
+        "status": {
+          "default": "scheduled",
+          "enum": [
+            "scheduled",
+            "completed",
+            "passed",
+            "rejected",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "logged_at": {
+          "format": "date-time",
+          "title": "Logged At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage_name"
+      ],
+      "title": "InterviewStageRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Persisted opportunity-specific application record with full tracking & audit trail.",
+  "properties": {
+    "slug": {
+      "title": "Slug",
+      "type": "string"
+    },
+    "company": {
+      "default": "",
+      "title": "Company",
+      "type": "string"
+    },
+    "role_title": {
+      "default": "",
+      "title": "Role Title",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "blocked_by_gate",
+        "awaiting_approval",
+        "completed_tailored",
+        "completed_reused",
+        "applied",
+        "interviewing",
+        "offer",
+        "rejected",
+        "withdrawn",
+        "skipped"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "target_role": {
+      "title": "Target Role",
+      "type": "string"
+    },
+    "competitiveness_score": {
+      "title": "Competitiveness Score",
+      "type": "number"
+    },
+    "min_threshold": {
+      "default": 7.0,
+      "title": "Min Threshold",
+      "type": "number"
+    },
+    "opportunity_eligibility": {
+      "title": "Opportunity Eligibility",
+      "type": "string"
+    },
+    "gate_passed": {
+      "title": "Gate Passed",
+      "type": "boolean"
+    },
+    "recommendation": {
+      "title": "Recommendation",
+      "type": "string"
+    },
+    "jd_path": {
+      "default": "",
+      "title": "Jd Path",
+      "type": "string"
+    },
+    "resume_bank_recommended_action": {
+      "default": "",
+      "title": "Resume Bank Recommended Action",
+      "type": "string"
+    },
+    "closest_variant_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Closest Variant Id"
+    },
+    "generated_variant_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated Variant Id"
+    },
+    "reused_variant_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reused Variant Id"
+    },
+    "html_output_path": {
+      "default": "",
+      "title": "Html Output Path",
+      "type": "string"
+    },
+    "pdf_output_path": {
+      "default": "",
+      "title": "Pdf Output Path",
+      "type": "string"
+    },
+    "page_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page Count"
+    },
+    "pending_condition_count": {
+      "default": 0,
+      "title": "Pending Condition Count",
+      "type": "integer"
+    },
+    "conditions_review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConsolidatedConditionReview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "application_date": {
+      "default": "",
+      "title": "Application Date",
+      "type": "string"
+    },
+    "follow_up_date": {
+      "default": "",
+      "title": "Follow Up Date",
+      "type": "string"
+    },
+    "interview_stages": {
+      "items": {
+        "$ref": "#/$defs/InterviewStageRecord"
+      },
+      "title": "Interview Stages",
+      "type": "array"
+    },
+    "outcome": {
+      "default": "",
+      "title": "Outcome",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "audit_trail": {
+      "items": {
+        "$ref": "#/$defs/ApplicationAuditEvent"
+      },
+      "title": "Audit Trail",
+      "type": "array"
+    }
+  },
+  "required": [
+    "slug",
+    "status",
+    "target_role",
+    "competitiveness_score",
+    "opportunity_eligibility",
+    "gate_passed",
+    "recommendation"
+  ],
+  "title": "ApplicationRecord",
+  "type": "object"
+}

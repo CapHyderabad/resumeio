@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ doc.header.full_name }} — Resume</title>
+  <style>{{ inline_css | safe }}</style>
+  <style>
+    :root {
+      --accent-color: {{ style.accent_color }};
+      --paper-bg: {{ style.background_color }};
+      --font-heading: {{ style.font_heading }};
+      --font-body: {{ style.font_body }};
+    }
+    @page {
+      size: {{ style.paper_size }} portrait;
+      margin: 15mm 17mm;
+    }
+  </style>
+</head>
+<body class="template-classic_clean">
+  <div class="resume-sheet">
+    <header class="resume-header">
+      <h1 class="candidate-name">{{ doc.header.full_name }}</h1>
+      {% if doc.header.headline %}
+      <p class="candidate-headline">{{ doc.header.headline }}</p>
+      {% endif %}
+      <div class="contact-line">
+        {% set contact_parts = [] %}
+        {% if doc.header.location %}{% set _ = contact_parts.append(doc.header.location) %}{% endif %}
+        {% if doc.header.email %}{% set _ = contact_parts.append(doc.header.email) %}{% endif %}
+        {% if doc.header.phone %}{% set _ = contact_parts.append(doc.header.phone) %}{% endif %}
+        {% if doc.header.linkedin %}{% set _ = contact_parts.append(doc.header.linkedin) %}{% endif %}
+        {% if doc.header.github %}{% set _ = contact_parts.append(doc.header.github) %}{% endif %}
+        {% if doc.header.portfolio_url %}{% set _ = contact_parts.append(doc.header.portfolio_url) %}{% endif %}
+        {% if doc.header.website %}{% set _ = contact_parts.append(doc.header.website) %}{% endif %}
+        <span>{{ contact_parts | join(" · ") }}</span>
+      </div>
+    </header>
+
+    <main id="resume-content">
+      {% if doc.summary_narrative %}
+      <section class="resume-section">
+        <h2 class="section-heading">Summary</h2>
+        <p class="summary-text">{{ doc.summary_narrative }}</p>
+      </section>
+      {% endif %}
+
+      {% if doc.experience or doc.freelance %}
+      <section class="resume-section">
+        <h2 class="section-heading">Experience</h2>
+        {% for role in doc.experience %}
+        <article class="entry">
+          <div class="entry-top">
+            <div>
+              <h3 class="entry-title">{{ role.title }}</h3>
+              <span class="entry-org">{{ role.organization }}</span>
+            </div>
+            <span class="entry-meta">{{ role.date_range }}{% if role.location %} · {{ role.location }}{% endif %}</span>
+          </div>
+          {% if role.summary %}
+          <p class="entry-summary">{{ role.summary }}</p>
+          {% endif %}
+          {% if role.bullets %}
+          <ul class="entry-bullets">
+            {% for bullet in role.bullets %}
+            <li>{{ bullet }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+
+        {% for fl in doc.freelance %}
+        <article class="entry">
+          <div class="entry-top">
+            <div>
+              <h3 class="entry-title">{{ fl.title }}</h3>
+              <span class="entry-org">{{ fl.organization }}</span>
+            </div>
+            <span class="entry-meta">{{ fl.date_range }}{% if fl.location %} · {{ fl.location }}{% endif %}</span>
+          </div>
+          {% if fl.summary %}
+          <p class="entry-summary">{{ fl.summary }}</p>
+          {% endif %}
+          {% if fl.bullets %}
+          <ul class="entry-bullets">
+            {% for bullet in fl.bullets %}
+            <li>{{ bullet }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if doc.projects %}
+      <section class="resume-section">
+        <h2 class="section-heading">Projects</h2>
+        {% for proj in doc.projects %}
+        <article class="entry">
+          <div class="entry-top">
+            <div>
+              <h3 class="entry-title">{{ proj.name }}</h3>
+              {% if proj.context %}<span class="entry-org">{{ proj.context }}</span>{% endif %}
+            </div>
+            {% if proj.date_range %}<span class="entry-meta">{{ proj.date_range }}</span>{% endif %}
+          </div>
+          <p class="entry-summary">{{ proj.description }}</p>
+          {% if proj.outcomes %}
+          <ul class="entry-bullets">
+            {% for out in proj.outcomes %}
+            <li>{{ out }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if doc.education %}
+      <section class="resume-section">
+        <h2 class="section-heading">Education</h2>
+        {% for edu in doc.education %}
+        <article class="entry compact">
+          <div class="entry-top">
+            <div>
+              <h3 class="entry-title">{{ edu.degree }}</h3>
+              <span class="entry-org">{{ edu.institution }}</span>
+            </div>
+            {% if edu.date_range %}<span class="entry-meta">{{ edu.date_range }}</span>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if doc.certifications %}
+      <section class="resume-section">
+        <h2 class="section-heading">Certifications</h2>
+        {% for cert in doc.certifications %}
+        <article class="entry compact">
+          <div class="entry-top">
+            <div>
+              <h3 class="entry-title">{{ cert.name }}</h3>
+              {% if cert.issuer %}<span class="entry-org">{{ cert.issuer }}</span>{% endif %}
+            </div>
+            {% if cert.date_earned %}<span class="entry-meta">{{ cert.date_earned }}</span>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if doc.leadership_and_extracurriculars %}
+      <section class="resume-section">
+        <h2 class="section-heading">Leadership &amp; Activities</h2>
+        {% for item in doc.leadership_and_extracurriculars %}
+        <article class="entry compact">
+          <div class="entry-top">
+            <div>
+              <h3 class="entry-title">{{ item.title }}</h3>
+              {% if item.organization %}<span class="entry-org">{{ item.organization }}</span>{% endif %}
+            </div>
+            {% if item.date_range %}<span class="entry-meta">{{ item.date_range }}</span>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if doc.selected_skills %}
+      <section class="resume-section">
+        <h2 class="section-heading">Skills</h2>
+        <p class="skills-flow">{{ doc.selected_skills | join(" · ") }}</p>
+      </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

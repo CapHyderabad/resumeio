@@ -1,0 +1,1815 @@
+{
+  "$defs": {
+    "AchievementRecord": {
+      "additionalProperties": false,
+      "description": "Atomic employment achievement preserving original meaning across tailored versions.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "role_id": {
+          "minLength": 1,
+          "title": "Role Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "original_information": {
+          "minLength": 1,
+          "title": "Original Information",
+          "type": "string"
+        },
+        "action": {
+          "default": "",
+          "title": "Action",
+          "type": "string"
+        },
+        "result": {
+          "default": "",
+          "title": "Result",
+          "type": "string"
+        },
+        "supporting_metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricValue"
+          },
+          "title": "Supporting Metrics",
+          "type": "array"
+        },
+        "skills_involved": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skills Involved",
+          "type": "array"
+        },
+        "role_categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Role Categories",
+          "type": "array"
+        },
+        "versions": {
+          "items": {
+            "$ref": "#/$defs/AchievementVersion"
+          },
+          "title": "Versions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "role_id",
+        "description",
+        "original_information"
+      ],
+      "title": "AchievementRecord",
+      "type": "object"
+    },
+    "AchievementVersion": {
+      "additionalProperties": false,
+      "description": "Alternate phrasing of an achievement tied to the same underlying verified fact.",
+      "properties": {
+        "version_id": {
+          "minLength": 1,
+          "title": "Version Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "action": {
+          "default": "",
+          "title": "Action",
+          "type": "string"
+        },
+        "result": {
+          "default": "",
+          "title": "Result",
+          "type": "string"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricValue"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "skills_involved": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skills Involved",
+          "type": "array"
+        },
+        "role_categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Role Categories",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version_id",
+        "label",
+        "description"
+      ],
+      "title": "AchievementVersion",
+      "type": "object"
+    },
+    "ApprovalDecision": {
+      "additionalProperties": false,
+      "description": "Audit log entry recording an explicit human review action.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "reviewer": {
+          "default": "user",
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ApprovalDecision",
+      "type": "object"
+    },
+    "ApprovalStatus": {
+      "description": "Review approval state for extracted or canonical facts.",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "archived"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "CareerPreferences": {
+      "additionalProperties": false,
+      "description": "Profession-agnostic career preferences, evaluation thresholds, and resume formatting.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "industry": {
+          "default": "",
+          "title": "Industry",
+          "type": "string"
+        },
+        "profession": {
+          "default": "",
+          "title": "Profession",
+          "type": "string"
+        },
+        "career_stage": {
+          "default": "experienced",
+          "description": "student | fresh_graduate | intern | early_career | experienced | consultant | freelancer",
+          "title": "Career Stage",
+          "type": "string"
+        },
+        "experience_years": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Experience Years"
+        },
+        "target_roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Roles",
+          "type": "array"
+        },
+        "role_taxonomy": {
+          "items": {
+            "$ref": "#/$defs/RoleTaxonomyGroup"
+          },
+          "title": "Role Taxonomy",
+          "type": "array"
+        },
+        "target_levels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Levels",
+          "type": "array"
+        },
+        "preferred_locations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Preferred Locations",
+          "type": "array"
+        },
+        "remote_preference": {
+          "default": "flexible",
+          "title": "Remote Preference",
+          "type": "string"
+        },
+        "work_authorization": {
+          "default": "",
+          "title": "Work Authorization",
+          "type": "string"
+        },
+        "work_arrangements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Work Arrangements",
+          "type": "array"
+        },
+        "work_modes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Work Modes",
+          "type": "array"
+        },
+        "excluded_employment_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Employment Types",
+          "type": "array"
+        },
+        "strict_exclusions": {
+          "default": true,
+          "title": "Strict Exclusions",
+          "type": "boolean"
+        },
+        "compensation_preference": {
+          "default": "",
+          "title": "Compensation Preference",
+          "type": "string"
+        },
+        "min_competitiveness_score": {
+          "default": 7.0,
+          "maximum": 10.0,
+          "minimum": 1.0,
+          "title": "Min Competitiveness Score",
+          "type": "number"
+        },
+        "scoring_weights": {
+          "$ref": "#/$defs/ScoringWeights"
+        },
+        "resume_format": {
+          "$ref": "#/$defs/ResumeStyleConfig"
+        },
+        "career_goals": {
+          "default": "",
+          "title": "Career Goals",
+          "type": "string"
+        },
+        "confirmed_condition_preferences": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Confirmed Condition Preferences",
+          "type": "object"
+        },
+        "excluded_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Terms",
+          "type": "array"
+        },
+        "writing_rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Writing Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source"
+      ],
+      "title": "CareerPreferences",
+      "type": "object"
+    },
+    "CertificationRecord": {
+      "additionalProperties": false,
+      "description": "Verified credential or license.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "issuer": {
+          "default": "",
+          "title": "Issuer",
+          "type": "string"
+        },
+        "date_earned": {
+          "default": "",
+          "title": "Date Earned",
+          "type": "string"
+        },
+        "expiry_date": {
+          "default": "",
+          "title": "Expiry Date",
+          "type": "string"
+        },
+        "credential_id": {
+          "default": "",
+          "title": "Credential Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "name"
+      ],
+      "title": "CertificationRecord",
+      "type": "object"
+    },
+    "ConfidenceLevel": {
+      "description": "Confidence classification for quantitative and qualitative claims.",
+      "enum": [
+        "exact",
+        "approx",
+        "as_written",
+        "needs_review"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "ContactInfo": {
+      "additionalProperties": false,
+      "description": "User personal and contact details.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "full_name": {
+          "minLength": 1,
+          "title": "Full Name",
+          "type": "string"
+        },
+        "name_variants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Name Variants",
+          "type": "array"
+        },
+        "email": {
+          "default": "",
+          "title": "Email",
+          "type": "string"
+        },
+        "alternate_emails": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternate Emails",
+          "type": "array"
+        },
+        "phone": {
+          "default": "",
+          "title": "Phone",
+          "type": "string"
+        },
+        "alternate_phones": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternate Phones",
+          "type": "array"
+        },
+        "location": {
+          "default": "",
+          "title": "Location",
+          "type": "string"
+        },
+        "linkedin": {
+          "default": "",
+          "title": "Linkedin",
+          "type": "string"
+        },
+        "github": {
+          "default": "",
+          "title": "Github",
+          "type": "string"
+        },
+        "portfolio_url": {
+          "default": "",
+          "title": "Portfolio Url",
+          "type": "string"
+        },
+        "website": {
+          "default": "",
+          "title": "Website",
+          "type": "string"
+        },
+        "other_links": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Other Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "full_name"
+      ],
+      "title": "ContactInfo",
+      "type": "object"
+    },
+    "EducationRecord": {
+      "additionalProperties": false,
+      "description": "Academic degree or training record.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "institution": {
+          "minLength": 1,
+          "title": "Institution",
+          "type": "string"
+        },
+        "degree": {
+          "minLength": 1,
+          "title": "Degree",
+          "type": "string"
+        },
+        "field_of_study": {
+          "default": "",
+          "title": "Field Of Study",
+          "type": "string"
+        },
+        "start_date": {
+          "default": "",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "graduation_date": {
+          "default": "",
+          "title": "Graduation Date",
+          "type": "string"
+        },
+        "location": {
+          "default": "",
+          "title": "Location",
+          "type": "string"
+        },
+        "highlights": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Highlights",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "institution",
+        "degree"
+      ],
+      "title": "EducationRecord",
+      "type": "object"
+    },
+    "EmploymentRole": {
+      "additionalProperties": false,
+      "description": "Canonical employment history record.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "company": {
+          "minLength": 1,
+          "title": "Company",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "start_date": {
+          "minLength": 1,
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "default": "Present",
+          "title": "End Date",
+          "type": "string"
+        },
+        "is_current": {
+          "default": false,
+          "title": "Is Current",
+          "type": "boolean"
+        },
+        "location": {
+          "default": "",
+          "title": "Location",
+          "type": "string"
+        },
+        "work_arrangement": {
+          "default": "",
+          "title": "Work Arrangement",
+          "type": "string"
+        },
+        "company_context": {
+          "default": "",
+          "title": "Company Context",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "stack": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stack",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "company",
+        "title",
+        "start_date"
+      ],
+      "title": "EmploymentRole",
+      "type": "object"
+    },
+    "FactStatus": {
+      "description": "Canonical verification lifecycle status for any career claim.",
+      "enum": [
+        "verified",
+        "user_provided_unverified",
+        "pending_confirmation",
+        "conflicting",
+        "rejected_or_outdated"
+      ],
+      "title": "FactStatus",
+      "type": "string"
+    },
+    "FreelanceExperienceRecord": {
+      "additionalProperties": false,
+      "description": "Verified independent consulting or freelance engagement.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "client_or_context": {
+          "default": "Independent Practice",
+          "title": "Client Or Context",
+          "type": "string"
+        },
+        "period": {
+          "default": "",
+          "title": "Period",
+          "type": "string"
+        },
+        "location": {
+          "default": "",
+          "title": "Location",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "highlights": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Highlights",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "title"
+      ],
+      "title": "FreelanceExperienceRecord",
+      "type": "object"
+    },
+    "LeadershipRecord": {
+      "additionalProperties": false,
+      "description": "Leadership, volunteering, or extracurricular record.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "organization": {
+          "default": "",
+          "title": "Organization",
+          "type": "string"
+        },
+        "dates": {
+          "default": "",
+          "title": "Dates",
+          "type": "string"
+        },
+        "category": {
+          "default": "leadership",
+          "enum": [
+            "leadership",
+            "extracurricular",
+            "volunteering"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "highlights": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Highlights",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "title"
+      ],
+      "title": "LeadershipRecord",
+      "type": "object"
+    },
+    "MetricValue": {
+      "additionalProperties": false,
+      "description": "Quantified or bounded supporting metric for an achievement.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "baseline": {
+          "default": "",
+          "title": "Baseline",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "MetricValue",
+      "type": "object"
+    },
+    "ProjectClassification": {
+      "description": "Classification of independent or portfolio projects (kept distinct from employment).",
+      "enum": [
+        "unclassified",
+        "freelance",
+        "independent_consulting",
+        "personal",
+        "academic",
+        "open_source",
+        "hackathon",
+        "case_study",
+        "client_project"
+      ],
+      "title": "ProjectClassification",
+      "type": "string"
+    },
+    "ProjectFactBank": {
+      "additionalProperties": false,
+      "description": "Independent/portfolio projects separated from employment achievements.",
+      "properties": {
+        "projects": {
+          "items": {
+            "$ref": "#/$defs/ProjectRecord"
+          },
+          "title": "Projects",
+          "type": "array"
+        }
+      },
+      "title": "ProjectFactBank",
+      "type": "object"
+    },
+    "ProjectRecord": {
+      "additionalProperties": false,
+      "description": "Independent/portfolio/academic project kept strictly distinct from employment history.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "project_type": {
+          "$ref": "#/$defs/ProjectClassification",
+          "default": "unclassified"
+        },
+        "date_range": {
+          "default": "",
+          "title": "Date Range",
+          "type": "string"
+        },
+        "role_or_capacity": {
+          "default": "",
+          "title": "Role Or Capacity",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "action": {
+          "default": "",
+          "title": "Action",
+          "type": "string"
+        },
+        "result": {
+          "default": "",
+          "title": "Result",
+          "type": "string"
+        },
+        "technologies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Technologies",
+          "type": "array"
+        },
+        "outcomes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Outcomes",
+          "type": "array"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "name",
+        "description"
+      ],
+      "title": "ProjectRecord",
+      "type": "object"
+    },
+    "ResumeStyleConfig": {
+      "additionalProperties": false,
+      "description": "User-configurable visual style and resume format settings.",
+      "properties": {
+        "template_name": {
+          "default": "classic_clean",
+          "enum": [
+            "classic_clean",
+            "modern_editorial"
+          ],
+          "title": "Template Name",
+          "type": "string"
+        },
+        "paper_size": {
+          "default": "A4",
+          "enum": [
+            "A4",
+            "Letter"
+          ],
+          "title": "Paper Size",
+          "type": "string"
+        },
+        "accent_color": {
+          "default": "#1E3A5F",
+          "title": "Accent Color",
+          "type": "string"
+        },
+        "background_color": {
+          "default": "#FFFFFF",
+          "title": "Background Color",
+          "type": "string"
+        },
+        "font_heading": {
+          "default": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+          "title": "Font Heading",
+          "type": "string"
+        },
+        "font_body": {
+          "default": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+          "title": "Font Body",
+          "type": "string"
+        },
+        "max_skills": {
+          "default": 15,
+          "maximum": 25,
+          "minimum": 5,
+          "title": "Max Skills",
+          "type": "integer"
+        },
+        "include_projects_section": {
+          "default": false,
+          "title": "Include Projects Section",
+          "type": "boolean"
+        },
+        "include_certifications_section": {
+          "default": true,
+          "title": "Include Certifications Section",
+          "type": "boolean"
+        },
+        "include_leadership_section": {
+          "default": true,
+          "title": "Include Leadership Section",
+          "type": "boolean"
+        }
+      },
+      "title": "ResumeStyleConfig",
+      "type": "object"
+    },
+    "RoleFactBank": {
+      "additionalProperties": false,
+      "description": "Verified employment roles and their atomic achievements.",
+      "properties": {
+        "roles": {
+          "items": {
+            "$ref": "#/$defs/EmploymentRole"
+          },
+          "title": "Roles",
+          "type": "array"
+        },
+        "achievements": {
+          "items": {
+            "$ref": "#/$defs/AchievementRecord"
+          },
+          "title": "Achievements",
+          "type": "array"
+        }
+      },
+      "title": "RoleFactBank",
+      "type": "object"
+    },
+    "RoleTaxonomyGroup": {
+      "additionalProperties": false,
+      "description": "Modular, extendable role preference group with priority tier.",
+      "properties": {
+        "priority_tier": {
+          "default": 1,
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "title": "Priority Tier",
+          "type": "integer"
+        },
+        "tier_label": {
+          "minLength": 1,
+          "title": "Tier Label",
+          "type": "string"
+        },
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tier_label",
+        "category"
+      ],
+      "title": "RoleTaxonomyGroup",
+      "type": "object"
+    },
+    "ScoringWeights": {
+      "additionalProperties": false,
+      "description": "Configurable weighted competitiveness scoring model (defaults to 35/20/20/15/10).",
+      "properties": {
+        "essential_role_fit": {
+          "default": 0.35,
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Essential Role Fit",
+          "type": "number"
+        },
+        "skills_tools": {
+          "default": 0.2,
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Skills Tools",
+          "type": "number"
+        },
+        "scope_experience": {
+          "default": 0.2,
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Scope Experience",
+          "type": "number"
+        },
+        "arrangement_location": {
+          "default": 0.15,
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Arrangement Location",
+          "type": "number"
+        },
+        "preferred_company_fit": {
+          "default": 0.1,
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Preferred Company Fit",
+          "type": "number"
+        }
+      },
+      "title": "ScoringWeights",
+      "type": "object"
+    },
+    "SkillDepth": {
+      "description": "Verified proficiency depth (never assumed without explicit user/source confirmation).",
+      "enum": [
+        "expert",
+        "advanced",
+        "intermediate",
+        "foundational",
+        "unknown"
+      ],
+      "title": "SkillDepth",
+      "type": "string"
+    },
+    "SkillRecord": {
+      "additionalProperties": false,
+      "description": "Canonical skill or tool record without unverified proficiency inflation.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "default": "general",
+          "title": "Category",
+          "type": "string"
+        },
+        "kind": {
+          "default": "skill",
+          "enum": [
+            "skill",
+            "tool",
+            "domain",
+            "language",
+            "methodology"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "depth": {
+          "$ref": "#/$defs/SkillDepth",
+          "default": "unknown"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "name"
+      ],
+      "title": "SkillRecord",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Traceable provenance pointer back to an immutable source artifact.",
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "original_filename": {
+          "minLength": 1,
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "immutable_path": {
+          "minLength": 1,
+          "title": "Immutable Path",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        },
+        "extracted_text_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extracted Text Path"
+        },
+        "location": {
+          "default": "unspecified",
+          "title": "Location",
+          "type": "string"
+        },
+        "excerpt": {
+          "default": "",
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "imported_at": {
+          "format": "date-time",
+          "title": "Imported At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "original_filename",
+        "immutable_path",
+        "sha256"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "SourceType": {
+      "description": "Supported input document and export types.",
+      "enum": [
+        "pdf",
+        "docx",
+        "markdown",
+        "text",
+        "csv",
+        "chatgpt_export",
+        "claude_export",
+        "gemini_export",
+        "json_conversation",
+        "portfolio_web",
+        "linkedin_export",
+        "user_input"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "SourceValueHistory": {
+      "additionalProperties": false,
+      "description": "Preserves competing or superseded values observed in original sources.",
+      "properties": {
+        "field_name": {
+          "minLength": 1,
+          "title": "Field Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "original_filename": {
+          "minLength": 1,
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_name",
+        "value",
+        "source_id",
+        "original_filename"
+      ],
+      "title": "SourceValueHistory",
+      "type": "object"
+    },
+    "SummaryRecord": {
+      "additionalProperties": false,
+      "description": "Professional headline and summary.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "fact_status": {
+          "$ref": "#/$defs/FactStatus",
+          "default": "pending_confirmation"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "unverified"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus",
+          "default": "pending"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel",
+          "default": "as_written"
+        },
+        "approval_log": {
+          "items": {
+            "$ref": "#/$defs/ApprovalDecision"
+          },
+          "title": "Approval Log",
+          "type": "array"
+        },
+        "source_history": {
+          "items": {
+            "$ref": "#/$defs/SourceValueHistory"
+          },
+          "title": "Source History",
+          "type": "array"
+        },
+        "verified_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Fields",
+          "type": "array"
+        },
+        "headline": {
+          "default": "",
+          "title": "Headline",
+          "type": "string"
+        },
+        "narrative": {
+          "minLength": 1,
+          "title": "Narrative",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "narrative"
+      ],
+      "title": "SummaryRecord",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "description": "Verification provenance level.",
+      "enum": [
+        "unverified",
+        "source_verified",
+        "user_verified"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Canonical Career Profile and Fact Bank persisted locally for a Resumeio user.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "contact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ContactInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "preferences": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CareerPreferences"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SummaryRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fact_bank": {
+      "$ref": "#/$defs/RoleFactBank"
+    },
+    "project_bank": {
+      "$ref": "#/$defs/ProjectFactBank"
+    },
+    "education": {
+      "items": {
+        "$ref": "#/$defs/EducationRecord"
+      },
+      "title": "Education",
+      "type": "array"
+    },
+    "skills": {
+      "items": {
+        "$ref": "#/$defs/SkillRecord"
+      },
+      "title": "Skills",
+      "type": "array"
+    },
+    "certifications": {
+      "items": {
+        "$ref": "#/$defs/CertificationRecord"
+      },
+      "title": "Certifications",
+      "type": "array"
+    },
+    "leadership": {
+      "items": {
+        "$ref": "#/$defs/LeadershipRecord"
+      },
+      "title": "Leadership",
+      "type": "array"
+    },
+    "extracurriculars": {
+      "items": {
+        "$ref": "#/$defs/LeadershipRecord"
+      },
+      "title": "Extracurriculars",
+      "type": "array"
+    },
+    "freelance_experience": {
+      "items": {
+        "$ref": "#/$defs/FreelanceExperienceRecord"
+      },
+      "title": "Freelance Experience",
+      "type": "array"
+    }
+  },
+  "title": "CareerProfile",
+  "type": "object"
+}

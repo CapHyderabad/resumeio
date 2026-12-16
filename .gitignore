@@ -1,0 +1,23 @@
+# Python & packaging
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Personal career data (keep user data local and never committed)
+knowledge-base/
+applications/
+resume-bank/
+config.yaml
+*.pdf
+*.html
+!resumeio/templates/**/*.html
+!resumeio/templates/**/*.html.j2
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

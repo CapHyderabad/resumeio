@@ -1,0 +1,453 @@
+{
+  "$defs": {
+    "ClarificationResponseType": {
+      "description": "Supported user responses to consolidated opportunity condition review.",
+      "enum": [
+        "yes",
+        "no",
+        "need_more_info"
+      ],
+      "title": "ClarificationResponseType",
+      "type": "string"
+    },
+    "ConditionQuestion": {
+      "additionalProperties": false,
+      "description": "Single identified condition inside the consolidated Opportunity Conditions to Review.",
+      "properties": {
+        "condition_key": {
+          "minLength": 1,
+          "title": "Condition Key",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "employment_arrangement",
+            "location_and_work_mode",
+            "working_conditions",
+            "compensation_and_terms"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "condition_label": {
+          "minLength": 1,
+          "title": "Condition Label",
+          "type": "string"
+        },
+        "status": {
+          "default": "missing",
+          "enum": [
+            "missing",
+            "ambiguous",
+            "potentially_restrictive",
+            "explicitly_stated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "jd_state": {
+          "minLength": 1,
+          "title": "Jd State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "condition_key",
+        "category",
+        "condition_label",
+        "jd_state"
+      ],
+      "title": "ConditionQuestion",
+      "type": "object"
+    },
+    "ConsolidatedConditionReview": {
+      "additionalProperties": false,
+      "description": "Single consolidated review presenting all conditions together with one overall question.",
+      "properties": {
+        "title": {
+          "default": "Opportunity Conditions to Review",
+          "title": "Title",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/ConditionQuestion"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "question": {
+          "default": "Considering these conditions and the information currently available, are you still interested in pursuing this opportunity?",
+          "title": "Question",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        }
+      },
+      "title": "ConsolidatedConditionReview",
+      "type": "object"
+    },
+    "CriterionScore": {
+      "additionalProperties": false,
+      "description": "Single weighted criterion in the transparent 1-10 competitiveness model.",
+      "properties": {
+        "criterion_id": {
+          "minLength": 1,
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "weight": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "raw_score": {
+          "maximum": 10.0,
+          "minimum": 1.0,
+          "title": "Raw Score",
+          "type": "number"
+        },
+        "weighted_contribution": {
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Weighted Contribution",
+          "type": "number"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "name",
+        "weight",
+        "raw_score",
+        "weighted_contribution",
+        "rationale"
+      ],
+      "title": "CriterionScore",
+      "type": "object"
+    },
+    "OpportunityConditionDecision": {
+      "additionalProperties": false,
+      "description": "Persisted user decision on an opportunity's consolidated conditions.",
+      "properties": {
+        "condition_key": {
+          "minLength": 1,
+          "title": "Condition Key",
+          "type": "string"
+        },
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "condition_label": {
+          "minLength": 1,
+          "title": "Condition Label",
+          "type": "string"
+        },
+        "jd_state": {
+          "default": "",
+          "title": "Jd State",
+          "type": "string"
+        },
+        "question_asked": {
+          "minLength": 1,
+          "title": "Question Asked",
+          "type": "string"
+        },
+        "response": {
+          "$ref": "#/$defs/ClarificationResponseType"
+        },
+        "raw_answer": {
+          "default": "",
+          "title": "Raw Answer",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "reviewed_condition_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reviewed Condition Keys",
+          "type": "array"
+        },
+        "scope": {
+          "default": "opportunity",
+          "enum": [
+            "opportunity",
+            "global_preference"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "answered_at": {
+          "format": "date-time",
+          "title": "Answered At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "condition_key",
+        "category",
+        "condition_label",
+        "question_asked",
+        "response"
+      ],
+      "title": "OpportunityConditionDecision",
+      "type": "object"
+    },
+    "OpportunityEligibility": {
+      "description": "Distinct eligibility status against user CareerPreferences.",
+      "enum": [
+        "eligible",
+        "clarify_first",
+        "excluded"
+      ],
+      "title": "OpportunityEligibility",
+      "type": "string"
+    },
+    "RecommendationStatus": {
+      "description": "Actionable pursue recommendation.",
+      "enum": [
+        "pursue",
+        "clarify_first",
+        "hold",
+        "do_not_pursue"
+      ],
+      "title": "RecommendationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Scorecard keeping competitiveness distinct from opportunity eligibility.",
+  "properties": {
+    "slug": {
+      "minLength": 1,
+      "title": "Slug",
+      "type": "string"
+    },
+    "scored_at": {
+      "format": "date-time",
+      "title": "Scored At",
+      "type": "string"
+    },
+    "target_role_evaluated": {
+      "minLength": 1,
+      "title": "Target Role Evaluated",
+      "type": "string"
+    },
+    "matched_role_title": {
+      "default": "",
+      "title": "Matched Role Title",
+      "type": "string"
+    },
+    "role_priority_tier": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Role Priority Tier"
+    },
+    "role_match_source": {
+      "default": "",
+      "title": "Role Match Source",
+      "type": "string"
+    },
+    "matched_role_candidates": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Role Candidates",
+      "type": "array"
+    },
+    "competitiveness_score": {
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Competitiveness Score",
+      "type": "number"
+    },
+    "min_threshold": {
+      "default": 7.0,
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Min Threshold",
+      "type": "number"
+    },
+    "unpenalized_weighted_score": {
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Unpenalized Weighted Score",
+      "type": "number"
+    },
+    "hard_gap_cap_applied": {
+      "default": false,
+      "title": "Hard Gap Cap Applied",
+      "type": "boolean"
+    },
+    "hard_gap_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Hard Gap Reasons",
+      "type": "array"
+    },
+    "criteria": {
+      "items": {
+        "$ref": "#/$defs/CriterionScore"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "opportunity_eligibility": {
+      "$ref": "#/$defs/OpportunityEligibility"
+    },
+    "eligibility_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Eligibility Reasons",
+      "type": "array"
+    },
+    "excluded_preference_matches": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Preference Matches",
+      "type": "array"
+    },
+    "ambiguous_constraints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ambiguous Constraints",
+      "type": "array"
+    },
+    "pending_conditions": {
+      "items": {
+        "$ref": "#/$defs/ConditionQuestion"
+      },
+      "title": "Pending Conditions",
+      "type": "array"
+    },
+    "conditions_review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConsolidatedConditionReview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "resolved_conditions": {
+      "items": {
+        "$ref": "#/$defs/OpportunityConditionDecision"
+      },
+      "title": "Resolved Conditions",
+      "type": "array"
+    },
+    "gate_passed": {
+      "title": "Gate Passed",
+      "type": "boolean"
+    },
+    "gate_rule": {
+      "default": "competitiveness_score >= min_threshold and opportunity_eligibility == 'eligible'",
+      "title": "Gate Rule",
+      "type": "string"
+    },
+    "recommendation": {
+      "$ref": "#/$defs/RecommendationStatus"
+    },
+    "strengths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Strengths",
+      "type": "array"
+    },
+    "missing_evidence_items": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Evidence Items",
+      "type": "array"
+    },
+    "confirmed_gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Confirmed Gaps",
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Risks",
+      "type": "array"
+    },
+    "clarifying_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Clarifying Questions",
+      "type": "array"
+    },
+    "matching_resume_bank_variants": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matching Resume Bank Variants",
+      "type": "array"
+    },
+    "reasoning_summary": {
+      "minLength": 1,
+      "title": "Reasoning Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "slug",
+    "target_role_evaluated",
+    "competitiveness_score",
+    "unpenalized_weighted_score",
+    "opportunity_eligibility",
+    "gate_passed",
+    "recommendation",
+    "reasoning_summary"
+  ],
+  "title": "OpportunityScorecard",
+  "type": "object"
+}

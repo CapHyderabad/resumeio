@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "EngagementType": {
+      "description": "Normalized engagement/employment classification.",
+      "enum": [
+        "freelance",
+        "independent_contract",
+        "project_based",
+        "retainer",
+        "full_time_permanent",
+        "part_time_employee",
+        "internship",
+        "temporary_fixed_term",
+        "unknown"
+      ],
+      "title": "EngagementType",
+      "type": "string"
+    },
+    "JDFetchStatus": {
+      "additionalProperties": false,
+      "description": "Telemetry from optional safe HTTPS intake fetch.",
+      "properties": {
+        "attempted": {
+          "default": false,
+          "title": "Attempted",
+          "type": "boolean"
+        },
+        "source_url": {
+          "default": "",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "succeeded": {
+          "default": false,
+          "title": "Succeeded",
+          "type": "boolean"
+        },
+        "fallback_used": {
+          "default": false,
+          "title": "Fallback Used",
+          "type": "boolean"
+        },
+        "blocked_reason": {
+          "default": "",
+          "title": "Blocked Reason",
+          "type": "string"
+        },
+        "fetched_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fetched At"
+        }
+      },
+      "title": "JDFetchStatus",
+      "type": "object"
+    },
+    "WorkArrangement": {
+      "description": "Normalized working location arrangement.",
+      "enum": [
+        "remote_domestic",
+        "remote_international",
+        "remote_unspecified",
+        "hybrid",
+        "onsite",
+        "unknown"
+      ],
+      "title": "WorkArrangement",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured JD intake output separating extracted facts from ambiguities.",
+  "properties": {
+    "slug": {
+      "minLength": 1,
+      "title": "Slug",
+      "type": "string"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "source_url": {
+      "default": "",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "fetch_status": {
+      "$ref": "#/$defs/JDFetchStatus"
+    },
+    "role_title": {
+      "default": "",
+      "title": "Role Title",
+      "type": "string"
+    },
+    "company_name": {
+      "default": "",
+      "title": "Company Name",
+      "type": "string"
+    },
+    "engagement_type": {
+      "$ref": "#/$defs/EngagementType",
+      "default": "unknown"
+    },
+    "engagement_evidence_excerpt": {
+      "default": "",
+      "title": "Engagement Evidence Excerpt",
+      "type": "string"
+    },
+    "work_arrangement": {
+      "$ref": "#/$defs/WorkArrangement",
+      "default": "unknown"
+    },
+    "location_text": {
+      "default": "",
+      "title": "Location Text",
+      "type": "string"
+    },
+    "compensation_or_budget": {
+      "default": "",
+      "title": "Compensation Or Budget",
+      "type": "string"
+    },
+    "compensation_ambiguous_excerpt": {
+      "default": "",
+      "title": "Compensation Ambiguous Excerpt",
+      "type": "string"
+    },
+    "contract_duration": {
+      "default": "",
+      "title": "Contract Duration",
+      "type": "string"
+    },
+    "benefits_or_terms": {
+      "default": "",
+      "title": "Benefits Or Terms",
+      "type": "string"
+    },
+    "relocation_required": {
+      "default": false,
+      "title": "Relocation Required",
+      "type": "boolean"
+    },
+    "relocation_evidence": {
+      "default": "",
+      "title": "Relocation Evidence",
+      "type": "string"
+    },
+    "international_location": {
+      "default": false,
+      "title": "International Location",
+      "type": "boolean"
+    },
+    "travel_requirement": {
+      "default": "",
+      "title": "Travel Requirement",
+      "type": "string"
+    },
+    "shift_requirement": {
+      "default": "",
+      "title": "Shift Requirement",
+      "type": "string"
+    },
+    "shift_evidence_excerpt": {
+      "default": "",
+      "title": "Shift Evidence Excerpt",
+      "type": "string"
+    },
+    "six_day_workweek": {
+      "default": false,
+      "title": "Six Day Workweek",
+      "type": "boolean"
+    },
+    "weekend_work": {
+      "default": false,
+      "title": "Weekend Work",
+      "type": "boolean"
+    },
+    "extended_hours": {
+      "default": false,
+      "title": "Extended Hours",
+      "type": "boolean"
+    },
+    "notice_period_requirement": {
+      "default": "",
+      "title": "Notice Period Requirement",
+      "type": "string"
+    },
+    "other_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Other Conditions",
+      "type": "array"
+    },
+    "conflicting_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conflicting Conditions",
+      "type": "array"
+    },
+    "experience_expectations": {
+      "default": "",
+      "title": "Experience Expectations",
+      "type": "string"
+    },
+    "responsibilities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Responsibilities",
+      "type": "array"
+    },
+    "deliverables": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Deliverables",
+      "type": "array"
+    },
+    "required_skills": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Skills",
+      "type": "array"
+    },
+    "preferred_skills": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferred Skills",
+      "type": "array"
+    },
+    "optional_skills": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Optional Skills",
+      "type": "array"
+    },
+    "missing_or_ambiguous": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Or Ambiguous",
+      "type": "array"
+    },
+    "raw_word_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Raw Word Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "slug"
+  ],
+  "title": "ParsedJobDescription",
+  "type": "object"
+}
