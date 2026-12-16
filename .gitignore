@@ -8,10 +8,10 @@ build/
 .pytest_cache/
 
 # Personal career data (keep user data local and never committed)
-knowledge-base/
-applications/
-resume-bank/
-config.yaml
+/knowledge-base/
+/applications/
+/resume-bank/
+/config.yaml
 *.pdf
 *.html
 !resumeio/templates/**/*.html

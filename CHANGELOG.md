@@ -5,6 +5,12 @@ All notable changes to Resumeio will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-16
+
+### Fixed
+- Anchored root-level workspace ignore rules (`/knowledge-base/`, `/applications/`, `/resume-bank/`, `/config.yaml`) in `.gitignore` so the `resumeio/applications/` Python package is tracked in Git and included in fresh clones and built wheels.
+- Added regression test verifying `resumeio.applications` and `resumeio.applications.tracker` importability and Git tracking.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

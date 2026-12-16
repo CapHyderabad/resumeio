@@ -171,3 +171,25 @@ def test_schemas_dir_populated_and_valid() -> None:
         assert schema_file.exists(), f"Missing {schema_file}"
         loaded = json.loads(schema_file.read_text(encoding="utf-8"))
         assert loaded["title"] == model.__name__
+
+
+def test_applications_package_importable_and_not_gitignored() -> None:
+    import importlib
+    import shutil
+    import subprocess
+
+    app_pkg = importlib.import_module("resumeio.applications")
+    tracker_mod = importlib.import_module("resumeio.applications.tracker")
+    assert hasattr(tracker_mod, "run_application_workflow")
+    assert hasattr(tracker_mod, "list_applications")
+    assert app_pkg.__file__ is not None
+
+    repo_root = Path(__file__).resolve().parents[1]
+    if (repo_root / ".git").exists() and shutil.which("git"):
+        ignored = subprocess.run(
+            ["git", "check-ignore", "resumeio/applications/__init__.py", "resumeio/applications/tracker.py"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+        )
+        assert ignored.returncode == 1, f"Package files must not be gitignored: {ignored.stdout}"

@@ -1,7 +1,7 @@
 {
   "name": "resumeio",
   "displayName": "Resumeio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local-first AI career intelligence and resume management plugin: build verified career profiles, evaluate job descriptions, generate ATS-readable tailored resumes, track applications, and prepare for interviews.",
   "suggestedPrompts": [
     "Set up my Resumeio career profile from my resume or LinkedIn export",

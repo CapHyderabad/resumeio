@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "resumeio"
-version = "0.1.0"
+version = "0.1.1"
 description = "Public, local-first AI career intelligence and resume management engine with portable Agent Skills."
 readme = "README.md"
 license = { text = "MIT" }
